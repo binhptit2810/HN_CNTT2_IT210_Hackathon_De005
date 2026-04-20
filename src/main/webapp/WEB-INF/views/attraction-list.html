@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Danh sách địa danh</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+          integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+</head>
+<body>
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="mb-0">Danh sách địa danh</h3>
+        <a class="btn btn-primary" th:href="@{/attraction/new}">Thêm địa danh</a>
+    </div>
+
+    <form class="form-inline mb-3" method="get" th:action="@{/attraction}">
+        <input class="form-control mr-2" type="text" name="keyword" placeholder="Tìm theo tên hoặc theo tên thành phố"
+               th:value="${keyword}">
+        <button class="btn btn-outline-success" type="submit">tìm</button>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover bg-white">
+            <thead class="thead-light">
+            <tr>
+                <th style="width: 80px;">ID</th>
+                <th style="width: 120px;">ảnh</th>
+                <th>Tên</th>
+                <th>Thành phố</th>
+                <th style="width: 120px;">đánh giá</th>
+                <th style="width: 220px;">Thao tác</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(attractions)}">
+                <td colspan="6" class="text-center text-muted">chưa có dữ liệu</td>
+            </tr>
+            <tr th:each="item : ${attractions}">
+                <td th:text="${item.id}"></td>
+                <td>
+                    <img th:src="${item.coverImage}" alt="cover" class="img-thumbnail"
+                         style="width: 90px; height: 60px; object-fit: cover;">
+                </td>
+                <td th:text="${item.name}"></td>
+                <td th:text="${item.location}"></td>
+                <td th:text="${item.rating}"></td>
+                <td>
+                    <a class="btn btn-sm btn-warning" th:href="@{|/attraction/${item.id}/edit|}">Sua</a>
+                    <form class="d-inline" th:action="@{|/attraction/${item.id}/delete|}" method="post"
+                          onsubmit="return confirm('bạn có chắc chắn muốn xóa');">
+                        <button class="btn btn-sm btn-danger" type="submit">xóa</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+        integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+        crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+        integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzW9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+        crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+        integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+        crossorigin="anonymous"></script>
+</body>
+</html>
